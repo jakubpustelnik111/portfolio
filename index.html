@@ -433,13 +433,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .about__txt{display:grid;gap:20px}
 .about__txt p{font-size:clamp(22px,2.4vw,34px);line-height:1.2;letter-spacing:-.02em;max-width:24ch}
 .about__txt p+p{color:var(--muted);font-size:17px;letter-spacing:0;max-width:44ch}
+img.photo{display:block;width:100%;height:auto;object-fit:cover;object-position:50% 40%;padding:0}
 @media (max-width:760px){.about{grid-template-columns:1fr}.photo{aspect-ratio:4/3}}
 </style>
 
 <section class="panel" id="o-mnie" aria-labelledby="o-mnie-t">
   <div class="sec-top"><h2 class="big sec-title" id="o-mnie-t">o mnie</h2><p class="mono">Poznań</p></div>
   <div class="about">
-    <div class="photo mono">miejsce na zdjęcie</div>
+    <img class="photo" src="img/jakub.jpg" alt="Jakub „Pusty” Pustelnik przy konsoli DJ-skiej" loading="lazy" width="1000" height="1250">
     <div class="about__txt">
       <p>Jakub, dla znajomych Pusty. Projektuję i koduję strony od pierwszej rozmowy do publikacji.</p>
       <p>Robię całość sam, więc nic nie ginie między wykonawcami. Po godzinach gram w kolektywie DJ-skim r4b4n, więc lokale i wydarzenia znam też od strony sceny.</p>
