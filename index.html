@@ -249,14 +249,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .plan li::before{content:"■";font-size:10px;line-height:2.2}
 .plan .btn{justify-self:start}
 .plan--wide{grid-column:1/-1}
-.pres{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+.pres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);align-items:start}
 .pres .mono{margin-bottom:10px}
+.pres .price{font-size:clamp(40px,4.6vw,72px);margin-top:18px;line-height:.95}
+.pres-rows{display:grid;gap:0;border-top:1px solid currentColor;padding-top:14px}
+.pres-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(16px,3vw,44px);padding:22px 0;border-bottom:1px solid #c9c9c5}
+.pres-row h4{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}
+.pres-row p{margin:0;color:#3a3a3a}
 .pres-ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 .pres-ba figure{margin:0}
-.pres-ba img,.pres-ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
-.pres-ph{display:grid;place-items:center;text-align:center;border:1.5px dashed currentColor;font-size:12px;opacity:.6}
+.pres-ba img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid #c9c9c5;background:#fff}
 .pres-ba figcaption{margin-top:8px}
-@media (max-width:820px){.plans{grid-template-columns:1fr}.pres{grid-template-columns:1fr}}
+@media (max-width:820px){.plans{grid-template-columns:1fr}.pres,.pres-row{grid-template-columns:1fr}}
 </style>
 
 <section class="panel" id="oferta" aria-labelledby="oferta-t">
@@ -290,9 +294,23 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
       <a class="btn btn--light" href="#case">Zobacz na przykładzie →</a>
     </article>
     <article class="plan plan--wide" id="prezentacje">
-      <p class="mono">(03) prezentacje · przykład: realizacja dla trenera biznesowego</p>
-      <h3>Prezentacje, które wyglądają tak profesjonalnie jak Twoja wiedza</h3>
+      <p class="mono">(03) prezentacje szkoleniowe i oferty · dla trenerów i firm szkoleniowych</p>
+      <h3>Ta sama treść. Zupełnie inne pierwsze wrażenie.</h3>
       <div class="pres">
+        <div>
+          <p>Porządkuję wygląd i treść materiałów szkoleniowych: od pojedynczej prezentacji po komplet, czyli program szkolenia, harmonogram i wycenę. Mogę zachować Twoją treść słowo w słowo i zmienić tylko oprawę albo zredagować ją tak, żeby była krótsza i mocniejsza.</p>
+          <p class="big price">wycena indywidualna</p>
+        </div>
+        <div>
+          <p class="mono">co dostajesz</p>
+          <ul>
+            <li>Spójny system wizualny: kolory, typografia, układy i ikony</li>
+            <li>Jedna myśl na slajd zamiast ściany tekstu</li>
+            <li>Schematy, osie czasu i karty zamiast tabel</li>
+            <li>Oferta ułożona tak, żeby prowadziła do decyzji</li>
+            <li>Plik PowerPoint, który dalej edytujesz sam</li>
+          </ul>
+        </div>
         <div>
           <p class="mono">co jest dla mnie najważniejsze</p>
           <ul>
@@ -303,12 +321,32 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
             <li>Spełnienie jego wizji</li>
           </ul>
         </div>
-        <div class="pres-ba">
-          <figure><div class="pres-ph mono">zrzut slajdu<br>do uzupełnienia</div><figcaption class="mono">przed</figcaption></figure>
-          <figure><div class="pres-ph mono">zrzut slajdu<br>do uzupełnienia</div><figcaption class="mono">po</figcaption></figure>
+      </div>
+      <div class="pres-rows">
+        <p class="mono">przed / po · fragmenty prezentacji szkoleniowej (18 slajdów) i oferty programu dla liderów produkcji, bez zmiany ani słowa treści</p>
+        <div class="pres-row">
+          <div class="pres-row-t"><h4>Model Thomasa-Kilmanna</h4><p>Tabela z nachodzącym tytułem zamieniona w czytelne wiersze z ikonami. Najważniejszy styl, współpraca, jest wyróżniony.</p></div>
+          <div class="pres-ba">
+            <figure><img src="img/prez-model-przed.jpg" alt="Slajd z modelem Thomasa-Kilmanna przed zmianami: szara tabela, tytuł nachodzi na tabelę" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
+            <figure><img src="img/prez-model-po.jpg" alt="Ten sam slajd po zmianach: wiersze z ikonami, wyróżniona współpraca" loading="lazy"><figcaption class="mono">po</figcaption></figure>
+          </div>
+        </div>
+        <div class="pres-row">
+          <div class="pres-row-t"><h4>Wstęp do oferty</h4><p>Ściana tekstu na niebieskim tle rozbita na karty: przedmiot, cel główny, cele uzupełniające i formuła oferty.</p></div>
+          <div class="pres-ba">
+            <figure><img src="img/prez-wstep-przed.jpg" alt="Slajd wstępu oferty przed zmianami: lista punktów na niebieskim tle" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
+            <figure><img src="img/prez-wstep-po.jpg" alt="Ten sam slajd po zmianach: karty z ikonami na białym tle" loading="lazy"><figcaption class="mono">po</figcaption></figure>
+          </div>
+        </div>
+        <div class="pres-row">
+          <div class="pres-row-t"><h4>Harmonogram</h4><p>Tabela zamieniona w oś czasu z pięcioma etapami: klient od razu widzi kolejność i finał projektu.</p></div>
+          <div class="pres-ba">
+            <figure><img src="img/prez-harmonogram-przed.jpg" alt="Harmonogram przed zmianami: tabela z szarymi nagłówkami" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
+            <figure><img src="img/prez-harmonogram-po.jpg" alt="Harmonogram po zmianach: oś czasu z pięcioma kartami" loading="lazy"><figcaption class="mono">po</figcaption></figure>
+          </div>
         </div>
       </div>
-      <a class="btn" href="mailto:pustydesign111@gmail.com">Zapytaj o prezentację →</a>
+      <a class="btn btn--blue" href="mailto:pustydesign111@gmail.com?subject=Prezentacja">Wyślij mi swoją prezentację →</a>
     </article>
   </div>
 </section>
