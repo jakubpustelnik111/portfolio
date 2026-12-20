@@ -253,6 +253,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .plan .price{font-size:clamp(64px,8vw,128px)}
 .plan{container-type:inline-size}
 .plan .price--long{font-size:min(14.5cqw,104px);white-space:nowrap}
+.tiers{display:grid;gap:18px}
+.tier{display:grid;gap:6px;border-top:1px solid currentColor;padding-top:12px}
+.plan .tier-price{font-size:min(11cqw,80px);white-space:nowrap}
 .plan ul{list-style:none;margin:0;padding:0;border-top:1px solid currentColor}
 .plan li{padding:12px 0;border-bottom:1px solid currentColor;display:flex;gap:12px}
 .plan li::before{content:"■";font-size:10px;line-height:2.2}
@@ -285,9 +288,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
   <div class="sec-top"><h2 class="big sec-title" id="oferta-t">oferta</h2><p class="mono">strony, dane i prezentacje</p></div>
   <div class="plans">
     <article class="plan">
-      <p class="mono">(01) strona one-page · ok. 2 tygodnie</p>
+      <p class="mono">(01) strona internetowa · ok. 2 tygodnie</p>
       <h3>Strona, która zbiera klientów</h3>
-      <p class="big price price--long">1&nbsp;200–1&nbsp;500&nbsp;<small>zł</small></p>
+      <div class="tiers">
+        <div class="tier"><p class="mono">one-page · jedna strona</p><p class="big price tier-price">1&nbsp;000&nbsp;<small>zł</small></p></div>
+        <div class="tier"><p class="mono">strona z większą liczbą sekcji</p><p class="big price tier-price">1&nbsp;200–1&nbsp;500&nbsp;<small>zł</small></p></div>
+      </div>
       <ul>
         <li>Projekt dopasowany do charakteru Twojej firmy</li>
         <li>Najpierw telefon, bo tam jest większość ruchu</li>
