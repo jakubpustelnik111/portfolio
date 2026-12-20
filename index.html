@@ -255,6 +255,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .plan li::before{content:"■";font-size:10px;line-height:2.2}
 .plan .btn{justify-self:start}
 .plan--wide{grid-column:1/-1}
+#prezentacje{background:#e9ebfe}
+#prezentacje .pres-rows,#prezentacje .pres ul{border-color:#0b0b0b}
+#prezentacje .pres-row{grid-template-columns:minmax(0,4fr) minmax(0,6fr);border-bottom-color:#c3c8f3;padding:32px 0}
+#prezentacje .pres-ba{gap:22px;max-width:620px}
+#prezentacje .pres-ba img{border:0;border-radius:8px;box-shadow:0 18px 40px rgba(11,11,40,.18),0 4px 10px rgba(11,11,40,.10)}
+#prezentacje .pres-ba figcaption{margin-top:12px}
 .pres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);align-items:start}
 .pres .mono{margin-bottom:10px}
 .pres .price{font-size:clamp(40px,4.6vw,72px);margin-top:18px;line-height:.95}
