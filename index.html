@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--black:#555273;--white:#ffffff;--grey:#e2eff1;--ink:#1f1e2e;--muted:#555273;--steel:#65799b;--red:#e23e57;--pad:clamp(16px,2.6vw,40px)}
+:root{color-scheme:light;--black:#3e3c56;--white:#ffffff;--grey:#e2eff1;--ink:#1f1e2e;--muted:#555273;--steel:#65799b;--red:#e23e57;--pad:clamp(16px,2.6vw,40px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:12px}
 body{margin:0;background:var(--black);color:var(--ink);font:400 17px/1.5 "Inter Tight",system-ui,sans-serif;padding:10px;overflow-x:clip}
@@ -26,7 +26,7 @@ img{display:block;max-width:100%}
 .big{font-weight:600;letter-spacing:-.055em;line-height:.88;text-transform:lowercase}
 .panel{background:var(--white);border-radius:10px;padding:var(--pad);margin-bottom:10px}
 .panel--grey{background:var(--grey)}
-.panel--black{background:var(--black);color:var(--white);border:1px solid #2a2a2a}
+.panel--black{background:var(--black);color:var(--white);border:1px solid #2e2c42}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--black);color:var(--white);border:1.5px solid var(--black);text-decoration:none;font-weight:500;font-size:16px;cursor:pointer;transition:background-color .2s,color .2s}
 .btn:hover{background:transparent;color:var(--black)}
 .btn--ghost{background:transparent;color:var(--black)}
@@ -45,7 +45,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 
 <style>
 .hero{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:calc(100svh - 20px);border-radius:10px;overflow:hidden;margin-bottom:10px}
-.void{background:var(--black);color:var(--white);padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:52svh;border:1px solid #2a2a2a;border-bottom:0;border-radius:10px 10px 0 0}
+.void{background:var(--black);color:var(--white);padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:52svh;border:1px solid #2e2c42;border-bottom:0;border-radius:10px 10px 0 0;position:relative;overflow:hidden}
+.void>*{position:relative;z-index:1}
+.void>canvas.dots{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .nav{display:grid;grid-template-columns:1fr auto auto;gap:clamp(16px,4vw,72px);align-items:start}
 .nav .logo{display:block;width:clamp(72px,7vw,96px);line-height:0;text-decoration:none}.nav .logo svg{display:block;width:100%;height:auto}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px clamp(16px,3vw,48px)}
@@ -68,6 +70,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 
 <header class="hero" id="start">
   <div class="void">
+    <canvas class="dots" aria-hidden="true"></canvas>
     <nav class="nav" aria-label="Główna">
       <a class="logo" href="#start" aria-label="pusty – na górę"><svg viewBox="0 0 470 290" role="img" aria-label="pusty" fill="#e23e57"><rect x="0" width="9" height="170"/><rect x="17" width="9" height="170"/><rect x="44" width="34" height="170"/><rect x="96" width="8" height="170"/><rect x="122" width="35" height="170"/><rect x="174" width="9" height="170"/><rect x="192" width="8" height="170"/><rect x="209" width="35" height="170"/><rect x="261" width="9" height="170"/><rect x="288" width="8" height="170"/><rect x="314" width="34" height="170"/><rect x="357" width="9" height="170"/><rect x="383" width="18" height="170"/><rect x="410" width="17" height="170"/><rect x="436" width="34" height="170"/><text x="23" y="266" font-family="JetBrains Mono, monospace" font-size="92" textLength="435" lengthAdjust="spacing">pusty</text></svg></a>
       <ul class="mono">
@@ -611,6 +614,40 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
   r.addEventListener('input', () => set(r.value));
   set(r.value);
 }
+</script>
+<script>
+(() => {
+  const box = document.querySelector('.void'); const cv = box && box.querySelector('canvas.dots'); if (!cv) return;
+  const ctx = cv.getContext('2d'); const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const GAP = 26, R = 150; let W = 0, H = 0, dpr = 1, dots = [], mx = -999, my = -999, tx = -999, ty = -999, raf = 0, vis = true, t0 = performance.now();
+  function size() {
+    const b = box.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = b.width; H = b.height;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); dots = [];
+    for (let y = GAP / 2; y < H; y += GAP) for (let x = GAP / 2; x < W; x += GAP) dots.push({ x, y, ph: Math.random() * 6.28 });
+    if (mq.matches) draw(0);
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    mx += (tx - mx) * 0.12; my += (ty - my) * 0.12;
+    for (const d of dots) {
+      const dx = d.x - mx, dy = d.y - my, dist = Math.hypot(dx, dy), k = Math.max(0, 1 - dist / R);
+      const wob = mq.matches ? 0 : Math.sin(t / 1400 + d.ph) * 0.6;
+      const push = k * k * 10, nx = dist ? dx / dist : 0, ny = dist ? dy / dist : 0;
+      const x = d.x + nx * push + wob, y = d.y + ny * push;
+      ctx.globalAlpha = 0.14 + k * 0.75; ctx.fillStyle = '#e23e57';
+      ctx.beginPath(); ctx.arc(x, y, 1 + k * 1.6, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(now) { draw(now - t0); raf = vis && !mq.matches ? requestAnimationFrame(loop) : 0; }
+  function start() { if (!raf && vis && !mq.matches) raf = requestAnimationFrame(loop); }
+  box.addEventListener('pointermove', e => { const b = box.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; if (mx < -900) { mx = tx; my = ty; } if (mq.matches) draw(0); });
+  box.addEventListener('pointerleave', () => { tx = ty = -999; if (mq.matches) draw(0); });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) start(); }).observe(box);
+  document.addEventListener('visibilitychange', () => { vis = !document.hidden; if (vis) start(); });
+  mq.addEventListener && mq.addEventListener('change', () => { size(); start(); });
+  new ResizeObserver(size).observe(box); size(); start();
+})();
 </script>
 </body>
 </html>
