@@ -43,7 +43,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .hero{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:calc(100svh - 20px);border-radius:10px;overflow:hidden;margin-bottom:10px}
 .void{background:var(--black);color:var(--white);padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:52svh;border:1px solid #2a2a2a;border-bottom:0;border-radius:10px 10px 0 0}
 .nav{display:grid;grid-template-columns:1fr auto auto;gap:clamp(16px,4vw,72px);align-items:start}
-.nav .logo{display:block;width:clamp(72px,7vw,96px);line-height:0;text-decoration:none}.nav .logo svg{display:block;width:100%;height:auto}
+.nav .logo{display:block;width:clamp(84px,8vw,110px);line-height:0;text-decoration:none;background:#fff;padding:8px 10px;border-radius:4px;box-sizing:border-box}.nav .logo svg{display:block;width:100%;height:auto}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px clamp(16px,3vw,48px)}
 .nav ul a{text-decoration:none;opacity:.85}
 .nav ul a:hover{opacity:1;text-decoration:underline}
@@ -267,7 +267,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
   <div class="sec-top"><h2 class="big sec-title" id="oferta-t">oferta</h2><p class="mono">strony, dane i prezentacje</p></div>
   <div class="plans">
     <article class="plan">
-      <p class="mono">(01) strona one-page · ok. 3 tygodnie</p>
+      <p class="mono">(01) strona one-page · ok. 2 tygodnie</p>
       <h3>Strona, która zbiera klientów</h3>
       <p class="big price">1&nbsp;200–1&nbsp;500 <small>zł</small></p>
       <ul>
@@ -355,6 +355,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 
 <style>
 .price small{font-size:.3em;letter-spacing:0;font-weight:500;white-space:nowrap}
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--ink)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:"JetBrains Mono",monospace;font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 20px;max-width:62ch;color:var(--muted)}
 .hero-services{display:flex;align-items:center;gap:10px;margin:0 0 14px}.hero-services .dot{flex:none}
 .kompas-about{margin:14px 0 18px;color:#cfcfca;line-height:1.5;max-width:56ch}
 .skills{list-style:none;margin:0;padding:0;border-top:1px solid var(--white)}
@@ -411,23 +418,40 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .ba-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
 .ba-notes div{border-top:1px solid var(--ink);padding-top:12px;display:grid;gap:6px}
 .ba-notes p{color:var(--muted);font-size:16px}
-@media (max-width:760px){.ba-notes{grid-template-columns:1fr}}
+.ba-more{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);margin-top:40px;align-items:start}
+.ba-tel{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba-tel img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:6px;border:1px solid #c9c9c5}
+.ba-tel figcaption,.ba-pres figcaption{margin-top:8px}
+.ba-pres .mono{margin-bottom:10px}
+.link-more{display:inline-block;margin-top:14px;color:inherit}
+@media (max-width:760px){.ba-notes{grid-template-columns:1fr}.ba-more{grid-template-columns:1fr}}
 </style>
 
 <section class="panel panel--grey" id="przed-po" aria-labelledby="przed-po-t">
-  <div class="sec-top"><h2 class="big sec-title" id="przed-po-t">przed / po</h2><p class="mono">kawka pusta · pierwsza wersja → finalna</p></div>
+  <div class="sec-top"><h2 class="big sec-title" id="przed-po-t">przed / po</h2><p class="mono">przystanek duży pokój · październik → grudzień 2026</p></div>
   <div class="ba" id="ba">
-    <img src="img/kawka-start.jpg" alt="Po: brutalistyczna strona kawka pusta z grubymi liniami siatki">
-    <img class="before" src="img/kawka-przed.jpg" alt="Przed: pierwsza wersja z rozmytą plamą i cienkimi liniami">
+    <img src="img/pdp-po.jpg" alt="Po: strona Przystanku z hasłem, opisem sali i galerią 12 zdjęć w siatce">
+    <img class="before" src="img/pdp-przed.jpg" alt="Przed: pierwsza wersja strony Przystanku z samą nazwą, pokazem slajdów i tekstami do uzupełnienia">
     <span class="bar"></span>
     <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Przesuń, żeby porównać wersję przed i po">
     <span class="knob" aria-hidden="true">↔</span>
     <span class="tag tag--l mono">Przed</span><span class="tag tag--r mono">Po</span>
   </div>
   <div class="ba-notes">
-    <div><span class="mono">Charakter</span><p>Miękka, rozmyta plama ustąpiła grubym liniom siatki i twardym cieniom. Strona wygląda jak metka, nie jak szablon.</p></div>
-    <div><span class="mono">Czytelność</span><p>Nagłówek, metryczka i kod kreskowy dostały własne pola. Najważniejsze informacje są w siatce, nie w powietrzu.</p></div>
-    <div><span class="mono">Funkcje</span><p>Doszły ilustracje napojów, losowanie kawy, menu z cenami i gra Kawka Dash z nagrodami.</p></div>
+    <div><span class="mono">Pierwszy ekran</span><p>Zamiast samej nazwy i pokazu slajdów: hasło, jedno zdanie o sali i galeria 12 zdjęć, która od razu pokazuje klimat.</p></div>
+    <div><span class="mono">Droga do rezerwacji</span><p>Rezerwacje widać już na starcie. Na telefonie menu jest na dole ekranu, a przycisk „Sprawdź terminy” od razu pod hasłem.</p></div>
+    <div><span class="mono">Treść</span><p>Teksty do uzupełnienia zastąpiła prawdziwa oferta: możliwości sali, wydarzenia, FAQ i dojazd.</p></div>
+  </div>
+  <div class="ba-more">
+    <figure class="ba-tel"><div><img src="img/pdp-przed-tel.jpg" alt="Przed: pierwsza wersja na telefonie" loading="lazy"><figcaption class="mono">przed · telefon</figcaption></div><div><img src="img/pdp-po-tel.jpg" alt="Po: obecna wersja na telefonie z przyciskiem Sprawdź terminy i menu na dole" loading="lazy"><figcaption class="mono">po · telefon</figcaption></div></figure>
+    <div class="ba-pres">
+      <p class="mono">prezentacja szkoleniowa · ta sama treść, nowa oprawa</p>
+      <div class="pres-ba">
+        <figure><img src="img/prez-harmonogram-przed.jpg" alt="Harmonogram przed zmianami: tabela z szarymi nagłówkami" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
+        <figure><img src="img/prez-harmonogram-po.jpg" alt="Harmonogram po zmianach: oś czasu z pięcioma kartami" loading="lazy"><figcaption class="mono">po</figcaption></figure>
+      </div>
+      <a class="link-more mono" href="#prezentacje">więcej przykładów w ofercie ↑</a>
+    </div>
   </div>
 </section>
 
@@ -448,6 +472,7 @@ img.photo{display:block;width:100%;height:auto;object-fit:cover;object-position:
     <div class="about__txt">
       <p>Jakub, dla znajomych Pusty. Projektuję i koduję strony od pierwszej rozmowy do publikacji.</p>
       <p>Robię całość sam, więc nic nie ginie między wykonawcami. Po godzinach gram w kolektywie DJ-skim r4b4n, więc lokale i wydarzenia znam też od strony sceny.</p>
+      <p>Pracuję z pomocą AI: dzięki temu szybciej piszę kod i teksty, a projekt, decyzje i sprawdzenie efektu zostają po mojej stronie.</p>
     </div>
   </div>
 </section>
@@ -462,6 +487,16 @@ img.photo{display:block;width:100%;height:auto;object-fit:cover;object-position:
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#8d8d88;padding:14px 8px 6px}
 @media (max-width:760px){.contact dl{grid-template-columns:1fr}}
 </style>
+
+<section class="panel" id="faq" aria-labelledby="faq-t">
+  <div class="sec-top"><h2 class="big sec-title" id="faq-t">pytania</h2><p class="mono">krótko i konkretnie</p></div>
+  <div class="faq">
+    <details><summary>Ile trwa zrobienie strony?</summary><p>Około 2 tygodni od pierwszej rozmowy.</p></details>
+    <details><summary>Co jest w cenie?</summary><p>Audyt, szkic strony, projekt, wykonanie i 2 rundy poprawek. Analiza Kompasem jest za dopłatą: 150 zł miesięcznie, przy nowej stronie pierwsze 2 miesiące gratis.</p></details>
+    <details><summary>Kto płaci za domenę i hosting? Czyje są loginy?</summary><p>Domenę i hosting opłaca klient, a loginy zawsze należą do klienta.</p></details>
+    <details><summary>Wystawiasz fakturę?</summary><p>Wystawiam rachunek, bo prowadzę działalność nierejestrowaną.</p></details>
+  </div>
+</section>
 
 <section class="panel panel--black contact" id="kontakt" aria-labelledby="kontakt-t">
   <p class="cursor mono" aria-hidden="true"><i></i>tu może być Twoja strona.</p>
