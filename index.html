@@ -248,6 +248,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .plan--dark{background:var(--black);color:var(--white)}
 .plan h3{font-size:clamp(26px,2.6vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
 .plan .price{font-size:clamp(64px,8vw,128px)}
+.plan{container-type:inline-size}
+.plan .price--long{font-size:min(14.5cqw,104px);white-space:nowrap}
 .plan ul{list-style:none;margin:0;padding:0;border-top:1px solid currentColor}
 .plan li{padding:12px 0;border-bottom:1px solid currentColor;display:flex;gap:12px}
 .plan li::before{content:"■";font-size:10px;line-height:2.2}
@@ -273,7 +275,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
     <article class="plan">
       <p class="mono">(01) strona one-page · ok. 2 tygodnie</p>
       <h3>Strona, która zbiera klientów</h3>
-      <p class="big price">1&nbsp;200–1&nbsp;500 <small>zł</small></p>
+      <p class="big price price--long">1&nbsp;200–1&nbsp;500&nbsp;<small>zł</small></p>
       <ul>
         <li>Projekt dopasowany do charakteru Twojej firmy</li>
         <li>Najpierw telefon, bo tam jest większość ruchu</li>
