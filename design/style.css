@@ -1,3 +1,7 @@
+/* Fonty: własne pliki w design/fonts (SIL Open Font License 1.1, licencje obok plików) */
+@font-face{font-family:"Inter Tight";src:url("fonts/InterTight-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-var.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+
 :root{color-scheme:light;--black:#3e3c56;--white:#ffffff;--grey:#e2eff1;--ink:#1f1e2e;--muted:#555273;--steel:#65799b;--red:#e23e57;--pad:clamp(16px,2.6vw,40px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:12px}
@@ -6,7 +10,6 @@ h1,h2,h3,p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%}
 .mono{font:400 12px/1.45 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.01em}
-.px{font-family:"Silkscreen",monospace;font-weight:400;letter-spacing:.02em}
 .big{font-weight:600;letter-spacing:-.055em;line-height:.88;text-transform:lowercase}
 .panel{background:var(--white);border-radius:10px;padding:var(--pad);margin-bottom:10px}
 .panel--grey{background:var(--grey)}
