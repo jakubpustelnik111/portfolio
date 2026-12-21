@@ -7,8 +7,8 @@
       imgs: [['design/img/przystanek-start.jpg','Strona główna z galerią zdjęć sali'],['design/img/przystanek-rezerwacje.jpg','Kalendarz i formularz rezerwacji'],['design/img/przystanek-r4b4n.jpg','Podstrona kolektywu r4b4n']],
       cols: [
         ['Wyzwanie', '<p>Jedna sala, wiele scenariuszy: urodziny, koncerty, DJ sety, turnieje darta. Strona musiała w kilka sekund pokazać klimat miejsca, odpowiedzieć na pytania o wynajem i zastąpić umawianie terminów przez telefon.</p>'],
-        ['Rozwiązanie', '<ul><li>Kalendarz rezerwacji: zajęte dni na pomarańczowo, wydarzenia na zielono, prośba o termin w trzech krokach</li><li>Galeria 12 zdjęć, oferta, opinie z Google, wydarzenia z zapisami na listę gości</li><li>Podstrona r4b4n z kalendarzem, galerią i cyklem 2FACES</li><li>Tryb ciemny, RODO i zgoda na analizę ruchu</li></ul>'],
-        ['Mój zakres', '<p>Wszystko: projekt graficzny, kod, system rezerwacji, publikacja, teksty i grafiki wydarzeń.</p><p class="mono">HTML · CSS · JS · Supabase · EmailJS · GitHub</p>']
+        ['Rozwiązanie', '<ul><li>Kalendarz rezerwacji: zajęte dni na pomarańczowo, wydarzenia na zielono, prośba o termin w trzech krokach</li><li>Galeria 12 zdjęć, oferta, opinie gości, wydarzenia z zapisami na listę gości</li><li>Podstrona r4b4n z kalendarzem, galerią i cyklem 2FACES</li><li>Tryb ciemny, RODO i zgoda na analizę ruchu</li></ul>'],
+        ['Mój zakres', '<p>Wszystko: projekt graficzny, kod, system rezerwacji, publikacja, teksty i grafiki wydarzeń.</p><p class="mono">HTML · CSS · JS · baza danych · powiadomienia e-mail</p>']
       ],
       link: '<a class="btn" href="#case" data-close>Pełne case study z danymi ↓</a> <a class="btn btn--ghost" href="https://przystanekduzypokoj.pl" target="_blank" rel="noopener">przystanekduzypokoj.pl ↗</a>'
     },
