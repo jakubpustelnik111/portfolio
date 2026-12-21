@@ -13,60 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--black:#3e3c56;--white:#ffffff;--grey:#e2eff1;--ink:#1f1e2e;--muted:#555273;--steel:#65799b;--red:#e23e57;--pad:clamp(16px,2.6vw,40px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:12px}
-body{margin:0;background:var(--black);color:var(--ink);font:400 17px/1.5 "Inter Tight",system-ui,sans-serif;padding:10px;overflow-x:clip}
-h1,h2,h3,p{margin:0}
-a{color:inherit}
-img{display:block;max-width:100%}
-.mono{font:400 12px/1.45 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.01em}
-.px{font-family:"Silkscreen",monospace;font-weight:400;letter-spacing:.02em}
-.big{font-weight:600;letter-spacing:-.055em;line-height:.88;text-transform:lowercase}
-.panel{background:var(--white);border-radius:10px;padding:var(--pad);margin-bottom:10px}
-.panel--grey{background:var(--grey)}
-.panel--black{background:var(--black);color:var(--white);border:1px solid #2e2c42}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--black);color:var(--white);border:1.5px solid var(--black);text-decoration:none;font-weight:500;font-size:16px;cursor:pointer;transition:background-color .2s,color .2s}
-.btn:hover{background:transparent;color:var(--black)}
-.btn--ghost{background:transparent;color:var(--black)}
-.btn--ghost:hover{background:var(--black);color:var(--white)}
-.btn--light{background:var(--white);color:var(--black);border-color:var(--white)}
-.btn--light:hover{background:transparent;color:var(--white)}
-.btn--blue{background:#e23e57;color:#fff;border-color:#e23e57}
-.btn--blue:hover,.btn--blue:focus-visible{background:#fff;border-color:#e23e57;color:#e23e57}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.sec-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:end;margin-bottom:clamp(28px,4vw,64px)}
-.sec-title{font-size:clamp(52px,8.5vw,140px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="design/style.css">
 </head>
 <body>
-
-<style>
-.hero{display:grid;grid-template-rows:minmax(0,1fr) auto;border-radius:10px;overflow:hidden;margin-bottom:10px}
-.void{background:var(--black);color:var(--white);padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:36svh;border:1px solid #2e2c42;border-bottom:0;border-radius:10px 10px 0 0;position:relative;overflow:hidden}
-.void>*{position:relative;z-index:1}
-.void>canvas.dots{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.nav{display:grid;grid-template-columns:1fr auto auto;gap:clamp(16px,4vw,72px);align-items:start}
-.nav .logo{display:block;width:clamp(72px,7vw,96px);line-height:0;text-decoration:none}.nav .logo svg{display:block;width:100%;height:auto}
-.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px clamp(16px,3vw,48px)}
-.nav ul a{text-decoration:none;opacity:.85}
-.nav ul a:hover{opacity:1;text-decoration:underline}
-.cursor{display:flex;align-items:center;gap:12px;color:#c3d3db}
-.cursor i{display:inline-block;width:14px;height:24px;background:var(--white);animation:blink 1.05s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.name-band{background:var(--grey);padding:var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:24px 48px;align-items:start}
-.name{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0 clamp(8px,1.2vw,20px);margin-top:-.08em}
-.name small{font-weight:500;font-size:clamp(22px,2.8vw,44px);letter-spacing:-.03em;line-height:1;padding-top:clamp(8px,1.4vw,26px)}
-.name .nick{font-size:clamp(96px,16.5vw,300px);line-height:.82;padding-bottom:.2em}
-.name .last{align-self:flex-end;padding-bottom:calc(clamp(96px,16.5vw,300px) * .2)}
-.side{display:grid;gap:18px;padding-top:clamp(8px,1.4vw,24px)}
-.side .dot{width:12px;height:12px;background:var(--black)}
-.side p{font-size:16px;line-height:1.4}
-.hero-foot{grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-top:16px;border-top:1px solid var(--black)}
-@media (max-width:820px){.nav{grid-template-columns:1fr auto}.nav ul{grid-column:1/-1;grid-row:2;gap:0 18px}.nav ul a{display:inline-block;padding:12px 0}.name-band{grid-template-columns:1fr}.name{flex-wrap:wrap}.name .nick{font-size:34vw;order:2;width:100%}.name small{padding:0}.name .last{order:3;padding:0}}
-</style>
 
 <header class="hero" id="start">
   <div class="void">
@@ -99,46 +48,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
   </div>
 </header>
 
-<style>
-.works{padding:var(--pad) var(--pad) 0}
-.works .sec-title{font-size:clamp(64px,11vw,190px);text-transform:uppercase;letter-spacing:-.04em;font-weight:700;line-height:.86}
-.thumbs{background:var(--black);border-radius:0 0 10px 10px;margin:clamp(28px,4vw,56px) calc(-1 * var(--pad)) 0;padding:18px var(--pad) 22px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;color:#d6d6d1}
-.thumbs button{flex:0 0 clamp(170px,17vw,250px);scroll-snap-align:start;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.thumbs img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .3s}
-.thumbs button:hover img{transform:translateY(-6px)}
-.thumbs span{display:block;margin-top:8px;font-size:12px;line-height:1.35}
-.works-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-.work{background:var(--white);border-radius:10px;padding:var(--pad);display:grid;gap:16px;align-content:start}
-.work__open{border:0;padding:0;background:none;cursor:pointer;display:block;width:100%}
-.work .links{display:flex;flex-wrap:wrap;gap:10px}
-.work figure{margin:0;overflow:hidden;border-radius:4px;aspect-ratio:16/10;background:var(--grey)}
-.work img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.work:hover img{transform:scale(1.03)}
-.work h3{font-size:clamp(30px,3.4vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1}
-.work .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.work p{color:var(--muted);max-width:52ch}
-@media (max-width:820px){.works-list{grid-template-columns:1fr}}
-</style>
-
 <section class="panel works" id="prace" aria-labelledby="prace-t">
   <div class="sec-top">
     <h2 class="sec-title" id="prace-t">Wybrane<br>(prace)<br>©25–26</h2>
     <p class="mono">kliknij, żeby zobaczyć opis i decyzje</p>
   </div>
   <nav class="thumbs mono" aria-label="Miniatury prac">
-    <button type="button" data-open="0" data-img="0"><img src="img/przystanek-start.jpg" alt="Przystanek Duży Pokój, strona główna"><span>(01) przystanek duży pokój: strona główna</span></button>
-    <button type="button" data-open="1" data-img="0"><img src="img/kawka-start.jpg" alt="kawka pusta, strona główna"><span>(02) kawka pusta: strona główna</span></button>
-    <button type="button" data-open="0" data-img="1"><img src="img/przystanek-rezerwacje.jpg" alt="Przystanek Duży Pokój, rezerwacje"><span>(03) przystanek duży pokój: rezerwacje</span></button>
-    <button type="button" data-open="1" data-img="1"><img src="img/kawka-losuj.jpg" alt="kawka pusta, losowanie kawy"><span>(04) kawka pusta: losowanie kawy</span></button>
-    <button type="button" data-open="0" data-img="2"><img src="img/przystanek-r4b4n.jpg" alt="Przystanek Duży Pokój, podstrona r4b4n"><span>(05) przystanek duży pokój: podstrona r4b4n</span></button>
-    <button type="button" data-open="1" data-img="2"><img src="img/kawka-gra.jpg" alt="kawka pusta, gra Kawka Dash"><span>(06) kawka pusta: gra kawka dash</span></button>
+    <button type="button" data-open="0" data-img="0"><img src="design/img/przystanek-start.jpg" alt="Przystanek Duży Pokój, strona główna"><span>(01) przystanek duży pokój: strona główna</span></button>
+    <button type="button" data-open="1" data-img="0"><img src="design/img/kawka-start.jpg" alt="kawka pusta, strona główna"><span>(02) kawka pusta: strona główna</span></button>
+    <button type="button" data-open="0" data-img="1"><img src="design/img/przystanek-rezerwacje.jpg" alt="Przystanek Duży Pokój, rezerwacje"><span>(03) przystanek duży pokój: rezerwacje</span></button>
+    <button type="button" data-open="1" data-img="1"><img src="design/img/kawka-losuj.jpg" alt="kawka pusta, losowanie kawy"><span>(04) kawka pusta: losowanie kawy</span></button>
+    <button type="button" data-open="0" data-img="2"><img src="design/img/przystanek-r4b4n.jpg" alt="Przystanek Duży Pokój, podstrona r4b4n"><span>(05) przystanek duży pokój: podstrona r4b4n</span></button>
+    <button type="button" data-open="1" data-img="2"><img src="design/img/kawka-gra.jpg" alt="kawka pusta, gra Kawka Dash"><span>(06) kawka pusta: gra kawka dash</span></button>
   </nav>
 </section>
 
 <div class="works-list">
   <article class="work">
     <button type="button" class="work__open" data-open="0" data-img="0" aria-label="Przystanek Duży Pokój – opis projektu">
-      <figure><img src="img/przystanek-start.jpg" alt="Strona Przystanku Duży Pokój z galerią zdjęć sali"></figure>
+      <figure><img src="design/img/przystanek-start.jpg" alt="Strona Przystanku Duży Pokój z galerią zdjęć sali"></figure>
     </button>
     <div class="row"><h3>Przystanek Duży Pokój</h3><span class="mono">realizacja · online</span></div>
     <p>Sala na imprezy i klub w Poznaniu. Strona, która sprzedaje wynajem, zbiera rezerwacje i mierzy, co działa.</p>
@@ -146,44 +74,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
   </article>
   <article class="work">
     <button type="button" class="work__open" data-open="1" data-img="0" aria-label="kawka pusta – opis projektu">
-      <figure><img src="img/kawka-start.jpg" alt="Strona kawiarni kawka pusta w stylu brutalistycznym"></figure>
+      <figure><img src="design/img/kawka-start.jpg" alt="Strona kawiarni kawka pusta w stylu brutalistycznym"></figure>
     </button>
     <div class="row"><h3>kawka pusta</h3><span class="mono">koncept</span></div>
     <p>Brutalistyczna kawiarnia z ilustracjami, losowaniem kawy i grą 8-bit, w której zbierasz punkty na prawdziwą kawę.</p>
     <div class="links"><a class="btn" href="kawka-pusta/index.html" target="_blank" rel="noopener">Otwórz stronę ↗</a><button type="button" class="btn btn--ghost" data-open="1" data-img="0">Opis i decyzje</button></div>
   </article>
 </div>
-
-<style>
-.cs-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(32px,5vw,72px)}
-.cs-intro p{font-size:clamp(20px,1.9vw,26px);line-height:1.3;letter-spacing:-.01em}
-.cs-meta{display:grid;border-top:1px solid var(--ink);margin:0}
-.cs-meta div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--ink)}
-.cs-meta dd{margin:0;text-align:right}
-.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-bottom:clamp(40px,6vw,96px)}
-.dec h3{font-size:clamp(28px,2.8vw,40px);font-weight:600;letter-spacing:-.03em;margin-bottom:14px}
-.dec ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.dec li{padding:16px 0;border-bottom:1px solid var(--ink);display:grid;gap:6px}
-.dec b{font-weight:600;font-size:18px}
-.dec li span{color:var(--muted);font-size:16px}
-.data{background:var(--black);color:var(--white);border-radius:8px;padding:clamp(20px,3vw,44px);display:grid;gap:clamp(24px,3vw,40px)}
-.data h3{font-size:clamp(40px,5.4vw,84px)}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.kpis div{border-top:1px solid currentColor;padding-top:12px;display:grid;gap:6px}
-.kpis b{font-family:"Inter Tight",sans-serif;font-weight:600;letter-spacing:-.04em;font-size:clamp(38px,4.6vw,72px);line-height:.95;white-space:nowrap}
-.funnel{display:grid;gap:10px}
-.frow{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 48px;gap:12px;align-items:center}
-.ftrack{height:30px;background:#232323;overflow:hidden}
-.ftrack i{display:block;height:100%;min-width:4px;background:repeating-linear-gradient(90deg,var(--white) 0 10px,transparent 10px 12px)}
-.frow b{text-align:right;font-weight:500}
-.insights{width:100%;border-collapse:collapse}
-.insights th,.insights td{text-align:left;vertical-align:top;padding:14px 12px 14px 0;border-top:1px solid #3a3a3a}
-.insights th{font:400 12px/1.4 "JetBrains Mono",monospace;opacity:.7}
-.insights td:last-child{white-space:nowrap}
-.data .small{font-size:14px;opacity:.7}
-@media (max-width:820px){.cs-intro,.dec{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.frow{grid-template-columns:110px minmax(0,1fr) 36px}
-.insights thead{display:none}.insights tr{display:grid;padding:12px 0;border-top:1px solid #3a3a3a}.insights td{border:0;padding:3px 0}.insights td:last-child{white-space:normal}}
-</style>
 
 <section class="panel panel--grey" id="case" aria-labelledby="case-t">
   <div class="sec-top"><h2 class="big sec-title" id="case-t">case study:<br>przystanek</h2><a class="btn" href="https://przystanekduzypokoj.pl" target="_blank" rel="noopener">Odwiedź przystanekduzypokoj.pl ↗</a></div>
@@ -244,45 +141,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
     <p class="small">Przy kilkudziesięciu wizytach w tygodniu to wskazówki, nie statystyka. Kompas pokazuje tylko osoby, które zgodziły się na pomiar.</p>
   </div>
 </section>
-
-<style>
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.plan{border-radius:8px;padding:clamp(20px,3vw,44px);display:grid;gap:22px;align-content:start;background:var(--grey)}
-.plan--dark{background:var(--black);color:var(--white)}
-.plan h3{font-size:clamp(26px,2.6vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
-.plan .price{font-size:clamp(64px,8vw,128px)}
-.plan{container-type:inline-size}
-.plan .price--long{font-size:min(14.5cqw,104px);white-space:nowrap}
-.tiers{display:grid;gap:18px}
-.tier{display:grid;gap:6px;border-top:1px solid currentColor;padding-top:12px}
-.plan .tier-price{font-size:min(11cqw,80px);white-space:nowrap}
-.plan ul{list-style:none;margin:0;padding:0;border-top:1px solid currentColor}
-.plan li{padding:12px 0;border-bottom:1px solid currentColor;display:flex;gap:12px}
-.plan li::before{content:"■";font-size:10px;line-height:2.2}
-.plan .btn{justify-self:start}
-.plan--wide{grid-column:1/-1}
-#prezentacje{background:var(--steel);color:#fff}
-#prezentacje .pres-row p{color:#fff}
-#prezentacje a:not(.btn){color:#fff}
-#prezentacje .pres-rows,#prezentacje .pres ul{border-color:#fff}
-#prezentacje .pres-row{grid-template-columns:minmax(0,4fr) minmax(0,6fr);border-bottom-color:rgba(255,255,255,.35);padding:32px 0}
-#prezentacje .pres-ba{gap:22px;max-width:620px}
-#prezentacje .pres-ba img{border:0;border-radius:8px;box-shadow:0 18px 40px rgba(11,11,40,.18),0 4px 10px rgba(11,11,40,.10)}
-#prezentacje .pres-ba figcaption{margin-top:12px}
-@media (max-width:820px){#prezentacje .pres-row{grid-template-columns:1fr;padding:24px 0}#prezentacje .pres-ba{gap:14px}}
-.pres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);align-items:start}
-.pres .mono{margin-bottom:10px}
-.pres .price{font-size:clamp(40px,4.6vw,72px);margin-top:18px;line-height:.95}
-.pres-rows{display:grid;gap:0;border-top:1px solid currentColor;padding-top:14px}
-.pres-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(16px,3vw,44px);padding:22px 0;border-bottom:1px solid #bccfd5}
-.pres-row h4{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}
-.pres-row p{margin:0;color:var(--muted)}
-.pres-ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
-.pres-ba figure{margin:0}
-.pres-ba img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid #bccfd5;background:#fff}
-.pres-ba figcaption{margin-top:8px}
-@media (max-width:820px){.plans{grid-template-columns:1fr}.pres,.pres-row{grid-template-columns:1fr}}
-</style>
 
 <section class="panel" id="oferta" aria-labelledby="oferta-t">
   <div class="sec-top"><h2 class="big sec-title" id="oferta-t">oferta</h2><p class="mono">strony, dane i prezentacje</p></div>
@@ -353,22 +211,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
         <div class="pres-row">
           <div class="pres-row-t"><h4>Model Thomasa-Kilmanna</h4><p>Tabela z nachodzącym tytułem zamieniona w czytelne wiersze z ikonami. Najważniejszy styl, współpraca, jest wyróżniony.</p></div>
           <div class="pres-ba">
-            <figure><img src="img/prez-model-przed.jpg" alt="Slajd z modelem Thomasa-Kilmanna przed zmianami: szara tabela, tytuł nachodzi na tabelę" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
-            <figure><img src="img/prez-model-po.jpg" alt="Ten sam slajd po zmianach: wiersze z ikonami, wyróżniona współpraca" loading="lazy"><figcaption class="mono">po</figcaption></figure>
+            <figure><img src="design/img/prez-model-przed.jpg" alt="Slajd z modelem Thomasa-Kilmanna przed zmianami: szara tabela, tytuł nachodzi na tabelę" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
+            <figure><img src="design/img/prez-model-po.jpg" alt="Ten sam slajd po zmianach: wiersze z ikonami, wyróżniona współpraca" loading="lazy"><figcaption class="mono">po</figcaption></figure>
           </div>
         </div>
         <div class="pres-row">
           <div class="pres-row-t"><h4>Wstęp do oferty</h4><p>Ściana tekstu na niebieskim tle rozbita na karty: przedmiot, cel główny, cele uzupełniające i formuła oferty.</p></div>
           <div class="pres-ba">
-            <figure><img src="img/prez-wstep-przed.jpg" alt="Slajd wstępu oferty przed zmianami: lista punktów na niebieskim tle" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
-            <figure><img src="img/prez-wstep-po.jpg" alt="Ten sam slajd po zmianach: karty z ikonami na białym tle" loading="lazy"><figcaption class="mono">po</figcaption></figure>
+            <figure><img src="design/img/prez-wstep-przed.jpg" alt="Slajd wstępu oferty przed zmianami: lista punktów na niebieskim tle" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
+            <figure><img src="design/img/prez-wstep-po.jpg" alt="Ten sam slajd po zmianach: karty z ikonami na białym tle" loading="lazy"><figcaption class="mono">po</figcaption></figure>
           </div>
         </div>
         <div class="pres-row">
           <div class="pres-row-t"><h4>Harmonogram</h4><p>Tabela zamieniona w oś czasu z pięcioma etapami: klient od razu widzi kolejność i finał projektu.</p></div>
           <div class="pres-ba">
-            <figure><img src="img/prez-harmonogram-przed.jpg" alt="Harmonogram przed zmianami: tabela z szarymi nagłówkami" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
-            <figure><img src="img/prez-harmonogram-po.jpg" alt="Harmonogram po zmianach: oś czasu z pięcioma kartami" loading="lazy"><figcaption class="mono">po</figcaption></figure>
+            <figure><img src="design/img/prez-harmonogram-przed.jpg" alt="Harmonogram przed zmianami: tabela z szarymi nagłówkami" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
+            <figure><img src="design/img/prez-harmonogram-po.jpg" alt="Harmonogram po zmianach: oś czasu z pięcioma kartami" loading="lazy"><figcaption class="mono">po</figcaption></figure>
           </div>
         </div>
       </div>
@@ -376,26 +234,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
     </article>
   </div>
 </section>
-
-<style>
-.price small{font-size:.3em;letter-spacing:0;font-weight:500;white-space:nowrap}
-.faq{border-top:1px solid var(--ink)}
-.faq details{border-bottom:1px solid var(--ink)}
-.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:"JetBrains Mono",monospace;font-weight:400}
-.faq details[open] summary::after{content:"−"}
-.faq details p{margin:0 0 20px;max-width:62ch;color:var(--muted)}
-.hero-services{display:flex;align-items:center;gap:10px;margin:0 0 14px}.hero-services .dot{flex:none}
-.kompas-about{margin:14px 0 18px;color:#e2eff1;line-height:1.5;max-width:56ch}
-.skills{list-style:none;margin:0;padding:0;border-top:1px solid var(--white)}
-.skills li{display:grid;grid-template-columns:48px minmax(0,5fr) minmax(0,6fr) auto;gap:12px 28px;align-items:baseline;padding:clamp(16px,2vw,26px) 0;border-bottom:1px solid #333}
-.skills .n{color:#c3d3db}
-.skills h3{font-size:clamp(28px,3.4vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1}
-.skills p{color:#b9b9b4}
-.skills li .mono:last-child{color:#c3d3db;text-align:right}
-@media (max-width:820px){.skills li{grid-template-columns:36px minmax(0,1fr)}.skills p,.skills li .mono:last-child{grid-column:2;text-align:left}}
-</style>
 
 <section class="panel panel--black" id="umiejetnosci" aria-labelledby="umiejetnosci-t">
   <div class="sec-top"><h2 class="big sec-title" id="umiejetnosci-t">umiejętności</h2><p class="mono">wszystko w jednych rękach</p></div>
@@ -410,15 +248,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
   </ul>
 </section>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
-.steps li{border-top:1px solid var(--ink);padding-top:16px;display:grid;gap:8px;align-content:start}
-.steps h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
-.steps p{color:var(--muted);font-size:16px}
-@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
-</style>
-
 <section class="panel" id="proces" aria-labelledby="proces-t">
   <div class="sec-top"><h2 class="big sec-title" id="proces-t">jak pracuję</h2><p class="mono">cztery kroki</p></div>
   <ol class="steps">
@@ -429,33 +258,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
   </ol>
 </section>
 
-<style>
-.ba{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:var(--grey);--x:50%;user-select:none}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.ba .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.ba .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #555273;pointer-events:none}
-.ba .knob{position:absolute;top:50%;left:var(--x);width:52px;height:52px;margin:-26px 0 0 -26px;background:#555273;color:#fff;border:2px solid #fff;display:grid;place-items:center;font-weight:700;pointer-events:none}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba input:focus-visible~.knob{outline:3px solid #fff;outline-offset:3px}
-.ba .tag{position:absolute;top:14px;padding:6px 10px;background:#555273;color:#fff;pointer-events:none}
-.ba .tag--l{left:14px}.ba .tag--r{right:14px}
-.ba-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
-.ba-notes div{border-top:1px solid var(--ink);padding-top:12px;display:grid;gap:6px}
-.ba-notes p{color:var(--muted);font-size:16px}
-.ba-more{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);margin-top:40px;align-items:start}
-.ba-tel{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ba-tel img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:6px;border:1px solid #bccfd5}
-.ba-tel figcaption,.ba-pres figcaption{margin-top:8px}
-.ba-pres .mono{margin-bottom:10px}
-.link-more{display:inline-block;margin-top:14px;color:inherit}
-@media (max-width:760px){.ba-notes{grid-template-columns:1fr}.ba-more{grid-template-columns:1fr}}
-</style>
-
 <section class="panel panel--grey" id="przed-po" aria-labelledby="przed-po-t">
   <div class="sec-top"><h2 class="big sec-title" id="przed-po-t">przed / po</h2><p class="mono">przystanek duży pokój · październik → grudzień 2026</p></div>
   <div class="ba" id="ba">
-    <img src="img/pdp-po.jpg" alt="Po: strona Przystanku z hasłem, opisem sali i galerią 12 zdjęć w siatce">
-    <img class="before" src="img/pdp-przed.jpg" alt="Przed: pierwsza wersja strony Przystanku z samą nazwą, pokazem slajdów i tekstami do uzupełnienia">
+    <img src="design/img/pdp-po.jpg" alt="Po: strona Przystanku z hasłem, opisem sali i galerią 12 zdjęć w siatce">
+    <img class="before" src="design/img/pdp-przed.jpg" alt="Przed: pierwsza wersja strony Przystanku z samą nazwą, pokazem slajdów i tekstami do uzupełnienia">
     <span class="bar"></span>
     <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Przesuń, żeby porównać wersję przed i po">
     <span class="knob" aria-hidden="true">↔</span>
@@ -467,32 +274,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
     <div><span class="mono">Treść</span><p>Teksty do uzupełnienia zastąpiła prawdziwa oferta: możliwości sali, wydarzenia, FAQ i dojazd.</p></div>
   </div>
   <div class="ba-more">
-    <figure class="ba-tel"><div><img src="img/pdp-przed-tel.jpg" alt="Przed: pierwsza wersja na telefonie" loading="lazy"><figcaption class="mono">przed · telefon</figcaption></div><div><img src="img/pdp-po-tel.jpg" alt="Po: obecna wersja na telefonie z przyciskiem Sprawdź terminy i menu na dole" loading="lazy"><figcaption class="mono">po · telefon</figcaption></div></figure>
+    <figure class="ba-tel"><div><img src="design/img/pdp-przed-tel.jpg" alt="Przed: pierwsza wersja na telefonie" loading="lazy"><figcaption class="mono">przed · telefon</figcaption></div><div><img src="design/img/pdp-po-tel.jpg" alt="Po: obecna wersja na telefonie z przyciskiem Sprawdź terminy i menu na dole" loading="lazy"><figcaption class="mono">po · telefon</figcaption></div></figure>
     <div class="ba-pres">
       <p class="mono">prezentacja szkoleniowa · ta sama treść, nowa oprawa</p>
       <div class="pres-ba">
-        <figure><img src="img/prez-harmonogram-przed.jpg" alt="Harmonogram przed zmianami: tabela z szarymi nagłówkami" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
-        <figure><img src="img/prez-harmonogram-po.jpg" alt="Harmonogram po zmianach: oś czasu z pięcioma kartami" loading="lazy"><figcaption class="mono">po</figcaption></figure>
+        <figure><img src="design/img/prez-harmonogram-przed.jpg" alt="Harmonogram przed zmianami: tabela z szarymi nagłówkami" loading="lazy"><figcaption class="mono">przed</figcaption></figure>
+        <figure><img src="design/img/prez-harmonogram-po.jpg" alt="Harmonogram po zmianach: oś czasu z pięcioma kartami" loading="lazy"><figcaption class="mono">po</figcaption></figure>
       </div>
       <a class="link-more mono" href="#prezentacje">więcej przykładów w ofercie ↑</a>
     </div>
   </div>
 </section>
 
-<style>
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:end}
-.photo{aspect-ratio:4/5;background:var(--grey);display:grid;place-items:center;color:var(--muted);text-align:center;padding:24px}
-.about__txt{display:grid;gap:20px}
-.about__txt p{font-size:clamp(22px,2.4vw,34px);line-height:1.2;letter-spacing:-.02em;max-width:24ch}
-.about__txt p+p{color:var(--muted);font-size:17px;letter-spacing:0;max-width:44ch}
-img.photo{display:block;width:100%;height:auto;object-fit:cover;object-position:50% 40%;padding:0}
-@media (max-width:760px){.about{grid-template-columns:1fr}.photo{aspect-ratio:4/3}}
-</style>
-
 <section class="panel" id="o-mnie" aria-labelledby="o-mnie-t">
   <div class="sec-top"><h2 class="big sec-title" id="o-mnie-t">o mnie</h2><p class="mono">Poznań</p></div>
   <div class="about">
-    <img class="photo" src="img/jakub.jpg" alt="Jakub „Pusty” Pustelnik przy konsoli DJ-skiej" loading="lazy" width="1000" height="1250">
+    <img class="photo" src="design/img/jakub.jpg" alt="Jakub „Pusty” Pustelnik przy konsoli DJ-skiej" loading="lazy" width="1000" height="1250">
     <div class="about__txt">
       <p>Jakub, dla znajomych Pusty. Projektuję i koduję strony od pierwszej rozmowy do publikacji.</p>
       <p>Robię całość sam, więc nic nie ginie między wykonawcami. Po godzinach gram w kolektywie DJ-skim r4b4n, więc lokale i wydarzenia znam też od strony sceny.</p>
@@ -500,17 +297,6 @@ img.photo{display:block;width:100%;height:auto;object-fit:cover;object-position:
     </div>
   </div>
 </section>
-
-<style>
-.contact{display:grid;gap:clamp(28px,4vw,56px)}
-.contact .sec-title{font-size:clamp(80px,17vw,280px)}
-.contact .btn{min-height:60px;font-size:18px;padding:0 30px;justify-self:start}
-.contact dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;border-top:1px solid #333;padding-top:18px}
-.contact dt{color:#c3d3db}
-.contact dd{margin:6px 0 0;font-size:18px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#c3d3db;padding:14px 8px 6px}
-@media (max-width:760px){.contact dl{grid-template-columns:1fr}}
-</style>
 
 <section class="panel" id="faq" aria-labelledby="faq-t">
   <div class="sec-top"><h2 class="big sec-title" id="faq-t">pytania</h2><p class="mono">krótko i konkretnie</p></div>
@@ -533,25 +319,6 @@ img.photo{display:block;width:100%;height:auto;object-fit:cover;object-position:
 </section>
 <footer class="foot mono"><span>© 2026 Jakub „Pusty” Pustelnik</span><span>Poznań</span><a href="#start">↑ do góry</a></footer>
 
-<style>
-dialog{width:min(1100px,calc(100vw - 20px));max-height:calc(100vh - 20px);border:0;border-radius:10px;padding:0;background:var(--white);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.8)}
-.dlg{padding:var(--pad);display:grid;gap:24px}
-.dlg__top{display:flex;justify-content:space-between;align-items:start;gap:16px}
-.dlg__top h2{font-size:clamp(44px,6vw,92px)}
-.x{min-width:48px;min-height:48px;border:1px solid var(--ink);background:none;color:inherit;font-size:22px;cursor:pointer}
-.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
-.shots img{flex:0 0 min(86%,820px);scroll-snap-align:start;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--grey)}
-.dlg__lead{font-size:clamp(19px,1.7vw,23px);max-width:60ch;letter-spacing:-.01em}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.cols div{border-top:1px solid var(--ink);padding-top:12px;display:grid;gap:8px;align-content:start}
-.cols p,.cols li{color:var(--muted);font-size:16px}
-.cols ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
-.dlg__nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
-.dlg__nav span{display:flex;flex-wrap:wrap;gap:10px}
-@media (max-width:760px){.cols{grid-template-columns:1fr}}
-</style>
-
 <dialog id="dlg" aria-labelledby="dlg-t">
   <div class="dlg">
     <div class="dlg__top">
@@ -564,96 +331,6 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
     <div class="dlg__nav"><span id="dlg-link"></span><button type="button" class="btn btn--ghost" id="dlg-next">Następny projekt →</button></div>
   </div>
 </dialog>
-
-<script>
-{
-  const P = [
-    {
-      title: 'Przystanek Duży Pokój',
-      tags: '(01) Realizacja · online · sala na imprezy i klub · Poznań',
-      lead: 'Strona sali na imprezy i klubu pod rondem Kaponiera, która sprzedaje wynajem sali i pokazuje, czym żyje to miejsce.',
-      imgs: [['img/przystanek-start.jpg','Strona główna z galerią zdjęć sali'],['img/przystanek-rezerwacje.jpg','Kalendarz i formularz rezerwacji'],['img/przystanek-r4b4n.jpg','Podstrona kolektywu r4b4n']],
-      cols: [
-        ['Wyzwanie', '<p>Jedna sala, wiele scenariuszy: urodziny, koncerty, DJ sety, turnieje darta. Strona musiała w kilka sekund pokazać klimat miejsca, odpowiedzieć na pytania o wynajem i zastąpić umawianie terminów przez telefon.</p>'],
-        ['Rozwiązanie', '<ul><li>Kalendarz rezerwacji: zajęte dni na pomarańczowo, wydarzenia na zielono, prośba o termin w trzech krokach</li><li>Galeria 12 zdjęć, oferta, opinie z Google, wydarzenia z zapisami na listę gości</li><li>Podstrona r4b4n z kalendarzem, galerią i cyklem 2FACES</li><li>Tryb ciemny, RODO i zgoda na analizę ruchu</li></ul>'],
-        ['Mój zakres', '<p>Wszystko: projekt graficzny, kod, system rezerwacji, publikacja, teksty i grafiki wydarzeń.</p><p class="mono">HTML · CSS · JS · Supabase · EmailJS · GitHub</p>']
-      ],
-      link: '<a class="btn" href="#case" data-close>Pełne case study z danymi ↓</a> <a class="btn btn--ghost" href="https://przystanekduzypokoj.pl" target="_blank" rel="noopener">przystanekduzypokoj.pl ↗</a>'
-    },
-    {
-      title: 'kawka pusta',
-      tags: '(02) Koncept · kawiarnia · brutalizm · gra 8-bit',
-      lead: 'Koncept strony kawiarni, którą zapamiętujesz po jednej wizycie: surowy układ, plakatowe ilustracje i mini gra, w której zbierasz punkty na prawdziwą kawę.',
-      imgs: [['img/kawka-start.jpg','Strona główna kawka pusta'],['img/kawka-losuj.jpg','Sekcja Losuj kawę'],['img/kawka-gra.jpg','Gra Kawka Dash']],
-      cols: [
-        ['Pomysł i dlaczego', '<p>Kawiarnia, która stawia na charakter zamiast ozdobników. Moodboard dał elektryczny niebieski, beż, żółte akcenty i metki jak z opakowań. Brutalizm, bo mała kawiarnia konkuruje zapamiętywalnością, nie budżetem reklamowym.</p>'],
-        ['Decyzje', '<ul><li>Menu jak surowa tabela: cena zawsze w tej samej kolumnie, porównanie bez szukania</li><li>„Losuj kawę”: zdejmuje z gościa decyzję i skraca stanie przy ladzie</li><li>Gra Kawka Dash: powód, żeby wrócić na stronę; punkty wymienia się na kawę i ciasto</li><li>Spójny cennik nagród: koszt = punkty w grze × 20, więc droższy napój jest też droższą nagrodą</li></ul>'],
-        ['Mój zakres', '<p>Kierunek artystyczny i moodboard, identyfikacja, układ strony, ilustracje, mechanika i ekonomia gry, teksty.</p>']
-      ],
-      link: '<a class="btn" href="kawka-pusta/index.html" target="_blank" rel="noopener">Otwórz stronę kawka pusta ↗</a>'
-    }
-  ];
-  const dlg = document.getElementById('dlg');
-  const $ = id => document.getElementById(id);
-  let cur = 0;
-  function show(i, img) {
-    cur = i; const p = P[i];
-    $('dlg-t').textContent = p.title;
-    $('dlg-tags').textContent = p.tags;
-    $('dlg-lead').textContent = p.lead;
-    $('dlg-shots').innerHTML = p.imgs.map(([s,a]) => `<img src="${s}" alt="${a}">`).join('');
-    $('dlg-cols').innerHTML = p.cols.map(([h,b]) => `<div><span class="mono">${h}</span>${b}</div>`).join('');
-    $('dlg-link').innerHTML = p.link;
-    if (!dlg.open) dlg.showModal();
-    const shot = $('dlg-shots').children[img || 0];
-    requestAnimationFrame(() => { $('dlg-shots').scrollLeft = shot ? shot.offsetLeft - $('dlg-shots').offsetLeft : 0; dlg.scrollTop = 0; });
-  }
-  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => show(+b.dataset.open, +b.dataset.img)));
-  $('dlg-x').addEventListener('click', () => dlg.close());
-  $('dlg-next').addEventListener('click', () => show((cur + 1) % P.length, 0));
-  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
-
-  const F = [['Otworzyli Rezerwacje',27],['Wybrali dzień',8],['Zaczęli formularz',1],['Wysłali prośbę',1]];
-  $('funnel').innerHTML = F.map(([n,v]) => `<div class="frow"><span>${n}</span><div class="ftrack"><i style="width:${v/F[0][1]*100}%"></i></div><b>${v}</b></div>`).join('');
-  const ba = $('ba'), r = $('ba-range');
-  const set = v => ba.style.setProperty('--x', v + '%');
-  r.addEventListener('input', () => set(r.value));
-  set(r.value);
-}
-</script>
-<script>
-(() => {
-  const box = document.querySelector('.void'); const cv = box && box.querySelector('canvas.dots'); if (!cv) return;
-  const ctx = cv.getContext('2d'); const mq = matchMedia('(prefers-reduced-motion: reduce)');
-  const GAP = 26, R = 150; let W = 0, H = 0, dpr = 1, dots = [], mx = -999, my = -999, tx = -999, ty = -999, raf = 0, vis = true, t0 = performance.now();
-  function size() {
-    const b = box.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = b.width; H = b.height;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); dots = [];
-    for (let y = GAP / 2; y < H; y += GAP) for (let x = GAP / 2; x < W; x += GAP) dots.push({ x, y, ph: Math.random() * 6.28 });
-    if (mq.matches) draw(0);
-  }
-  function draw(t) {
-    ctx.clearRect(0, 0, W, H);
-    mx += (tx - mx) * 0.12; my += (ty - my) * 0.12;
-    for (const d of dots) {
-      const dx = d.x - mx, dy = d.y - my, dist = Math.hypot(dx, dy), k = Math.max(0, 1 - dist / R);
-      const wob = mq.matches ? 0 : Math.sin(t / 1400 + d.ph) * 0.6;
-      const push = k * k * 10, nx = dist ? dx / dist : 0, ny = dist ? dy / dist : 0;
-      const x = d.x + nx * push + wob, y = d.y + ny * push;
-      ctx.globalAlpha = 0.14 + k * 0.75; ctx.fillStyle = '#e23e57';
-      ctx.beginPath(); ctx.arc(x, y, 1 + k * 1.6, 0, 6.283); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-  function loop(now) { draw(now - t0); raf = vis && !mq.matches ? requestAnimationFrame(loop) : 0; }
-  function start() { if (!raf && vis && !mq.matches) raf = requestAnimationFrame(loop); }
-  box.addEventListener('pointermove', e => { const b = box.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; if (mx < -900) { mx = tx; my = ty; } if (mq.matches) draw(0); });
-  box.addEventListener('pointerleave', () => { tx = ty = -999; if (mq.matches) draw(0); });
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) start(); }).observe(box);
-  document.addEventListener('visibilitychange', () => { vis = !document.hidden; if (vis) start(); });
-  mq.addEventListener && mq.addEventListener('change', () => { size(); start(); });
-  new ResizeObserver(size).observe(box); size(); start();
-})();
-</script>
+<script src="funkcjonalnosc/script.js"></script>
 </body>
 </html>
