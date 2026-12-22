@@ -232,7 +232,7 @@ a{color:#2B2BFF}a:hover{color:#14148C}
 <main style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 0">
 
 <!-- GAME -->
-<section aria-label="Gra Kawka Dash" style="--gw: max(240px, min(640px, calc((100svh - 300px) * 160 / 224))); flex: 3 1 720px; min-width: 0; padding: 28px clamp(20px, 4vw, 64px) 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; border-right: 4px solid #2B2BFF; background: #2B2BFF">
+<section aria-label="Gra Kawka Dash" style="--gw: max(240px, min(640px, calc((100svh - 300px) * 160 / 224))); flex: 3 1 720px; min-width: 0; padding: 28px clamp(20px, 4vw, 64px) 32px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 16px; border-right: 4px solid #2B2BFF; background: #2B2BFF">
 <div style="width: 100%; max-width: var(--gw); display: flex; justify-content: space-between; color: #FFD23F; font-size: 12px; font-weight: 700; text-transform: uppercase"><span>Gra_001 / 8-bit</span><span>{{phaseLabel}}</span></div>
 <canvas ref="{{setCanvas}}" width="160" height="224" tabIndex="0" onKeyDown="{{onKey}}" onPointerDown="{{onPointer}}" aria-label="Plansza gry: trzy tory tramwajowe. Strzałki lewo i prawo zmieniają tor, spacja startuje grę." style="display: block; width: 100%; max-width: var(--gw); aspect-ratio: 160 / 224; image-rendering: pixelated; background: #EDE6DA; border: 4px solid #14148C; box-shadow: 14px 14px 0 #14148C; touch-action: manipulation"></canvas>
 <div style="width: 100%; max-width: var(--gw); display: flex; gap: 12px; margin-top: 4px">
