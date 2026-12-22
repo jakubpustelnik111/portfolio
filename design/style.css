@@ -2,7 +2,7 @@
 @font-face{font-family:"Inter Tight";src:url("fonts/InterTight-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-var.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
 
-:root{color-scheme:light;--black:#3e3c56;--white:#ffffff;--grey:#e2eff1;--ink:#1f1e2e;--muted:#555273;--steel:#65799b;--red:#e23e57;--pad:clamp(16px,2.6vw,40px)}
+:root{color-scheme:light;--black:#3e3c56;--white:#ffffff;--grey:#e2eff1;--ink:#1f1e2e;--muted:#555273;--steel:#65799b;--red:#c92c45;--pad:clamp(16px,2.6vw,40px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:12px}
 body{margin:0;background:var(--black);color:var(--ink);font:400 17px/1.5 "Inter Tight",system-ui,sans-serif;padding:10px;overflow-x:clip}
@@ -20,8 +20,8 @@ img{display:block;max-width:100%}
 .btn--ghost:hover{background:var(--black);color:var(--white)}
 .btn--light{background:var(--white);color:var(--black);border-color:var(--white)}
 .btn--light:hover{background:transparent;color:var(--white)}
-.btn--blue{background:#e23e57;color:#fff;border-color:#e23e57}
-.btn--blue:hover,.btn--blue:focus-visible{background:#fff;border-color:#e23e57;color:#e23e57}
+.btn--blue{background:#c92c45;color:#fff;border-color:#c92c45}
+.btn--blue:hover,.btn--blue:focus-visible{background:#fff;border-color:#c92c45;color:#c92c45}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .sec-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:end;margin-bottom:clamp(28px,4vw,64px)}
 .sec-title{font-size:clamp(52px,8.5vw,140px)}
