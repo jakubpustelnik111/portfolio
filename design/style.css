@@ -1,5 +1,7 @@
 /* Fonty: własne pliki w design/fonts (SIL Open Font License 1.1, licencje obok plików) */
 @font-face{font-family:"Inter Tight";src:url("fonts/InterTight-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/InstrumentSerif-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/InstrumentSerif-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-var.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
 
 :root{color-scheme:light;--black:#3e3c56;--white:#ffffff;--grey:#e2eff1;--ink:#1f1e2e;--muted:#555273;--steel:#65799b;--red:#c92c45;--pad:clamp(16px,2.6vw,40px)}
@@ -47,6 +49,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .side{display:grid;gap:18px;padding-top:clamp(8px,1.4vw,24px)}
 .side .dot{width:12px;height:12px;background:var(--black)}
 .side p{font-size:16px;line-height:1.4}
+.side .hero-lead{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(30px,2.6vw,40px);line-height:1.02;letter-spacing:-.01em;margin:0}
+.side .hero-lead em{font-style:italic;color:var(--red)}
+.side .hero-text{font-size:17px;line-height:1.45;margin:0;max-width:34ch}
+.side .hero-note{font-size:12px;line-height:1.5;margin:0;padding-top:12px;border-top:1px solid currentColor;opacity:.85}
 .hero-foot{grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-top:16px;border-top:1px solid var(--black)}
 @media (max-width:820px){.nav{grid-template-columns:1fr auto}.nav ul{grid-column:1/-1;grid-row:2;gap:0 18px}.nav ul a{display:inline-block;padding:12px 0}.name-band{grid-template-columns:1fr}.name{flex-wrap:wrap}.name .nick{font-size:34vw;order:2;width:100%}.name small{padding:0}.name .last{order:3;padding:0}}
 
