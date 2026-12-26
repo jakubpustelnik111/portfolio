@@ -112,24 +112,25 @@
   });
 })();
 
-/* Scramble text przy przewijaniu – tytuły sekcji i podpisy obok nich */
+/* Scramble text przy przewijaniu – tytuły sekcji, podpisy i etykiety; ponownie po najechaniu */
 (() => {
   if (!window.gsap || !window.ScrambleTextPlugin || !('IntersectionObserver' in window)) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrambleTextPlugin);
   const CH = 'abcdefghijklmnoprstuwyz0123456789#%&*/<>_';
-  const els = [...document.querySelectorAll('.sec-title, .sec-top > .mono')].filter(e => e.childElementCount === 0 && e.textContent.trim());
+  const sel = '.sec-title, .sec-top > .mono, .plan > .mono:first-child, .pres .mono, .ba-notes .mono, #faq summary, .hero-foot span';
+  const els = [...document.querySelectorAll(sel)].filter(e => e.childElementCount === 0 && e.textContent.trim());
+  const run = el => {
+    if (el._sc) return; el._sc = true;
+    const text = el.dataset.txt || (el.dataset.txt = el.textContent);
+    const big = el.classList.contains('sec-title');
+    el.setAttribute('aria-label', text);
+    el.style.minHeight = el.offsetHeight + 'px';
+    gsap.to(el, { duration: big ? 1.8 : 1.3, scrambleText: { text, chars: CH, speed: 0.35, revealDelay: big ? 0.35 : 0.2, tweenLength: false },
+      onComplete: () => { el.textContent = text; el.style.minHeight = ''; el.removeAttribute('aria-label'); el._sc = false; } });
+  };
   const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      const el = en.target; io.unobserve(el);
-      const text = el.textContent;
-      const big = el.classList.contains('sec-title');
-      el.setAttribute('aria-label', text);
-      el.style.minHeight = el.offsetHeight + 'px';
-      gsap.to(el, { duration: big ? 1.1 : 0.9, scrambleText: { text, chars: CH, speed: 0.45, revealDelay: big ? 0.15 : 0.05, tweenLength: false },
-        onComplete: () => { el.textContent = text; el.style.minHeight = ''; el.removeAttribute('aria-label'); } });
-    });
-  }, { threshold: 0.6 });
-  els.forEach(e => io.observe(e));
+    entries.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } });
+  }, { threshold: 0.25, rootMargin: '0px 0px -10% 0px' });
+  els.forEach(e => { io.observe(e); e.addEventListener('mouseenter', () => run(e)); });
 })();
