@@ -85,3 +85,29 @@
   mq.addEventListener && mq.addEventListener('change', () => { size(); start(); });
   new ResizeObserver(size).observe(box); size(); start();
 })();
+
+
+/* Scramble text (GSAP ScrambleTextPlugin) – napis na górze i linki w menu */
+(() => {
+  if (!window.gsap || !window.ScrambleTextPlugin) return;
+  gsap.registerPlugin(ScrambleTextPlugin);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const CH = 'abcdefghijklmnoprstuwyz0123456789#%&*/<>_';
+  const el = document.querySelector('.cursor .scramble');
+  if (el) {
+    const lines = ['tu jest pusto. na razie.', 'tu może być Twoja strona.'];
+    let i = 0;
+    const play = () => {
+      if (calm.matches) return;
+      i = (i + 1) % lines.length;
+      gsap.to(el, { duration: 1.4, scrambleText: { text: lines[i], chars: CH, speed: 0.5, revealDelay: 0.2, newClass: 'sc' },
+        onComplete: () => setTimeout(() => { el.textContent = lines[i]; }, 600) });
+    };
+    gsap.fromTo(el, { scrambleText: { text: '                        ', chars: CH } }, { duration: calm.matches ? 0 : 1.6, scrambleText: { text: lines[0], chars: CH, speed: 0.4, revealDelay: 0.3 } });
+    setInterval(() => { if (!document.hidden) play(); }, 5000);
+  }
+  document.querySelectorAll('.nav ul a').forEach(a => {
+    const t = a.textContent;
+    a.addEventListener('mouseenter', () => { if (!calm.matches) gsap.to(a, { duration: 0.6, scrambleText: { text: t, chars: CH, speed: 0.6 }, overwrite: true }); });
+  });
+})();

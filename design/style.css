@@ -38,7 +38,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px clamp(16px,3vw,48px)}
 .nav ul a{text-decoration:none;opacity:.85}
 .nav ul a:hover{opacity:1;text-decoration:underline}
-.cursor{display:flex;align-items:center;gap:12px;color:#c3d3db}
+.cursor{display:flex;align-items:center;gap:12px;color:#c3d3db;font-size:clamp(13px,1.3vw,18px);letter-spacing:.02em}
+.cursor .scramble .sc{color:var(--red)}
 .cursor i{display:inline-block;width:14px;height:24px;background:var(--white);animation:blink 1.05s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .name-band{background:var(--grey);padding:var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:24px 48px;align-items:start}
