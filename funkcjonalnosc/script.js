@@ -156,13 +156,27 @@
   const pusty = name && name.querySelector('.nick');
   if (pusty) gsap.to(pusty, { y: -60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-  // helper: grupa elementów pojawia się po kolei, gdy wjeżdża na ekran
-  const batch = (els, from, to, opts = {}) => {
-    if (!els.length) return;
-    gsap.set(els, from);
-    ScrollTrigger.batch(els, { start: opts.start || 'top 88%', once: true,
-      onEnter: b => gsap.to(b, Object.assign({ x: 0, y: 0, opacity: 1, scale: 1, rotate: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }, to)) });
+  // helper: grupa elementów pojawia się po kolei, gdy wjeżdża na ekran (albo gdy już ją minięto)
+  const pending = [];
+  const reveal = () => {
+    const lim = innerHeight * 0.92, ready = {};
+    for (let k = pending.length - 1; k >= 0; k--) {
+      const it = pending[k];
+      if (it.el.getBoundingClientRect().top < lim) { (ready[it.g] = ready[it.g] || []).unshift(it); pending.splice(k, 1); }
+    }
+    Object.values(ready).forEach(list => gsap.to(list.map(i => i.el), Object.assign({ x: 0, y: 0, opacity: 1, scale: 1, rotate: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }, list[0].to)));
   };
+  let g = 0;
+  const batch = (els, from, to = {}) => {
+    if (!els.length) return; g++;
+    gsap.set(els, from);
+    els.forEach(el => pending.push({ el, g, to }));
+  };
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; reveal(); }); } }, { passive: true });
+  addEventListener('resize', reveal);
+  setTimeout(reveal, 50);
+  setTimeout(() => { if (pending.length && document.documentElement.scrollHeight <= innerHeight + 5) reveal(); }, 3000);
 
   // 3. Tytuły sekcji: wysuwają się spod linii z lekkim obrotem (scramble działa równolegle)
   batch(take('.sec-title'), { y: 70, rotate: 2, opacity: 0 }, { duration: 1.1, ease: 'expo.out' });
@@ -177,5 +191,5 @@
   // 8. Cała reszta tekstu: akapity, nagłówki i etykiety – delikatne pojawienie się od dołu
   batch(take('main p, main h3, main h4, main dl > div, main .btn, section p, section h3, section h4, section dl > div, section .btn, .mono'), { y: 22, opacity: 0 }, { duration: 0.8, stagger: 0.05 });
 
-  addEventListener('load', () => ScrollTrigger.refresh());
+  addEventListener('load', () => { ScrollTrigger.refresh(); reveal(); });
 })();
