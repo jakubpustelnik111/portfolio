@@ -134,3 +134,48 @@
   }, { threshold: 0.25, rootMargin: '0px 0px -10% 0px' });
   els.forEach(e => { io.observe(e); e.addEventListener('mouseenter', () => run(e)); });
 })();
+
+/* Animacje przy przewijaniu (GSAP ScrollTrigger): różne efekty dla różnych rodzajów treści */
+(() => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)].filter(e => !e.closest('dialog, .nav, .void'));
+  const used = new Set();
+  const take = s => $$(s).filter(e => !used.has(e) && !e.closest('.hero') && (used.add(e), true));
+
+  // 1. Pierwszy ekran: imię wjeżdża od dołu, prawa kolumna po kolei
+  const name = document.querySelector('.hero .name');
+  if (name) gsap.from([...name.children], { yPercent: 110, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.12, delay: 0.15 });
+  const side = document.querySelector('.hero .side');
+  if (side) gsap.from([...side.children], { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.45 });
+  const foot = document.querySelector('.hero .hero-foot');
+  if (foot) gsap.from(foot, { opacity: 0, duration: 1, delay: 0.9 });
+
+  // 2. Duże „pusty” lekko odjeżdża przy przewijaniu (paralaksa)
+  const pusty = name && name.querySelector('.nick');
+  if (pusty) gsap.to(pusty, { y: -60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // helper: grupa elementów pojawia się po kolei, gdy wjeżdża na ekran
+  const batch = (els, from, to, opts = {}) => {
+    if (!els.length) return;
+    gsap.set(els, from);
+    ScrollTrigger.batch(els, { start: opts.start || 'top 88%', once: true,
+      onEnter: b => gsap.to(b, Object.assign({ x: 0, y: 0, opacity: 1, scale: 1, rotate: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }, to)) });
+  };
+
+  // 3. Tytuły sekcji: wysuwają się spod linii z lekkim obrotem (scramble działa równolegle)
+  batch(take('.sec-title'), { y: 70, rotate: 2, opacity: 0 }, { duration: 1.1, ease: 'expo.out' });
+  // 4. Ceny: wyskakują z lekkim przeskalowaniem
+  batch(take('.price'), { scale: 0.7, opacity: 0, y: 20 }, { duration: 0.9, ease: 'back.out(1.7)' });
+  // 5. Zdjęcia i zrzuty: odsłanianie od dołu „kurtyną”
+  batch(take('.work img, .shots img, .pres-ba figure, .ba, img.photo, .ba-tel > div'), { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.04 }, { duration: 1.2, ease: 'expo.out', stagger: 0.12 });
+  // 6. Listy (oferta, umiejętności, kroki, FAQ, wiersze tabel): wjazd z lewej, jeden po drugim
+  batch(take('.plan li, .pres li, .skills > li, .steps > li, .faq details, .insights tr, .decisions li, .tier, .pres-row'), { x: -40, opacity: 0 }, { duration: 0.7, stagger: 0.07 });
+  // 7. Karty i bloki: lekkie uniesienie
+  batch(take('.plan, .work, .ba-notes > div'), { y: 50, opacity: 0 }, { duration: 1, stagger: 0.12 });
+  // 8. Cała reszta tekstu: akapity, nagłówki i etykiety – delikatne pojawienie się od dołu
+  batch(take('main p, main h3, main h4, main dl > div, main .btn, section p, section h3, section h4, section dl > div, section .btn, .mono'), { y: 22, opacity: 0 }, { duration: 0.8, stagger: 0.05 });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
