@@ -111,3 +111,25 @@
     a.addEventListener('mouseenter', () => { if (!calm.matches) gsap.to(a, { duration: 0.6, scrambleText: { text: t, chars: CH, speed: 0.6 }, overwrite: true }); });
   });
 })();
+
+/* Scramble text przy przewijaniu – tytuły sekcji i podpisy obok nich */
+(() => {
+  if (!window.gsap || !window.ScrambleTextPlugin || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrambleTextPlugin);
+  const CH = 'abcdefghijklmnoprstuwyz0123456789#%&*/<>_';
+  const els = [...document.querySelectorAll('.sec-title, .sec-top > .mono')].filter(e => e.childElementCount === 0 && e.textContent.trim());
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target; io.unobserve(el);
+      const text = el.textContent;
+      const big = el.classList.contains('sec-title');
+      el.setAttribute('aria-label', text);
+      el.style.minHeight = el.offsetHeight + 'px';
+      gsap.to(el, { duration: big ? 1.1 : 0.9, scrambleText: { text, chars: CH, speed: 0.45, revealDelay: big ? 0.15 : 0.05, tweenLength: false },
+        onComplete: () => { el.textContent = text; el.style.minHeight = ''; el.removeAttribute('aria-label'); } });
+    });
+  }, { threshold: 0.6 });
+  els.forEach(e => io.observe(e));
+})();
