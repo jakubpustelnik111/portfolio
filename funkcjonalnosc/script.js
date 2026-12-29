@@ -67,7 +67,7 @@
     ctx.clearRect(0, 0, W, H);
     mx += (tx - mx) * 0.12; my += (ty - my) * 0.12;
     // kropki z dala od kursora rysowane jednym pociągnięciem (1 wywołanie zamiast setek), bliskie osobno
-    ctx.fillStyle = '#e23e57'; ctx.globalAlpha = 0.14; ctx.beginPath();
+    ctx.fillStyle = '#cb2957'; ctx.globalAlpha = 0.14; ctx.beginPath();
     const near = [], R2 = R * R;
     for (const d of dots) {
       const wob = mq.matches ? 0 : Math.sin(t / 1400 + d.ph) * 0.6;
