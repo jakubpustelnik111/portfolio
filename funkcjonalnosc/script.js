@@ -176,7 +176,7 @@
     });
     queued = {};
   };
-  const show = it => { if (it.done) return; it.done = true; io.unobserve(it.el); (queued[it.g] = queued[it.g] || []).push(it); if (!flushReq) flushReq = requestAnimationFrame(flush); };
+  const show = it => { if (it.done) return; it.done = true; io.unobserve(it.el); (queued[it.g] = queued[it.g] || []).push(it); if (!flushReq) { flushReq = 1; queueMicrotask(flush); } };
   const io = new IntersectionObserver(entries => {
     let maxI = -1;
     entries.forEach(en => { const it = en.target._rv; if (!it) return;
