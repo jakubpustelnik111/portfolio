@@ -66,13 +66,21 @@
   function draw(t) {
     ctx.clearRect(0, 0, W, H);
     mx += (tx - mx) * 0.12; my += (ty - my) * 0.12;
+    // kropki z dala od kursora rysowane jednym pociągnięciem (1 wywołanie zamiast setek), bliskie osobno
+    ctx.fillStyle = '#e23e57'; ctx.globalAlpha = 0.14; ctx.beginPath();
+    const near = [], R2 = R * R;
     for (const d of dots) {
-      const dx = d.x - mx, dy = d.y - my, dist = Math.hypot(dx, dy), k = Math.max(0, 1 - dist / R);
       const wob = mq.matches ? 0 : Math.sin(t / 1400 + d.ph) * 0.6;
+      const dx = d.x - mx, dy = d.y - my, d2 = dx * dx + dy * dy;
+      if (d2 >= R2) { ctx.moveTo(d.x + wob + 1, d.y); ctx.arc(d.x + wob, d.y, 1, 0, 6.283); continue; }
+      near.push(d, wob, dx, dy, Math.sqrt(d2));
+    }
+    ctx.fill();
+    for (let n = 0; n < near.length; n += 5) {
+      const d = near[n], wob = near[n + 1], dx = near[n + 2], dy = near[n + 3], dist = near[n + 4], k = 1 - dist / R;
       const push = k * k * 10, nx = dist ? dx / dist : 0, ny = dist ? dy / dist : 0;
-      const x = d.x + nx * push + wob, y = d.y + ny * push;
-      ctx.globalAlpha = 0.14 + k * 0.75; ctx.fillStyle = '#e23e57';
-      ctx.beginPath(); ctx.arc(x, y, 1 + k * 1.6, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 0.14 + k * 0.75;
+      ctx.beginPath(); ctx.arc(d.x + nx * push + wob, d.y + ny * push, 1 + k * 1.6, 0, 6.283); ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
@@ -156,34 +164,38 @@
   const pusty = name && name.querySelector('.nick');
   if (pusty) gsap.to(pusty, { y: -60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-  // helper: grupa elementów pojawia się po kolei, gdy wjeżdża na ekran (albo gdy już ją minięto)
-  const pending = [];
-  const reveal = () => {
-    const lim = innerHeight * 0.92, ready = {};
-    for (let k = pending.length - 1; k >= 0; k--) {
-      const it = pending[k];
-      if (it.el.getBoundingClientRect().top < lim) { (ready[it.g] = ready[it.g] || []).unshift(it); pending.splice(k, 1); }
-    }
-    Object.values(ready).forEach(list => gsap.to(list.map(i => i.el), Object.assign({ x: 0, y: 0, opacity: 1, scale: 1, rotate: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }, list[0].to)));
+  // helper: grupa elementów pojawia się po kolei, gdy wjeżdża na ekran.
+  // IntersectionObserver zamiast pomiarów przy każdym scrollu – przeglądarka liczy to poza animacją, więc klatki nie gubią się.
+  const pending = []; let g = 0, queued = {}, flushReq = 0;
+  const END = { x: 0, y: 0, opacity: 1, scale: 1, rotate: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true, force3D: true,
+    clearProps: 'transform,translate,rotate,scale,opacity,willChange' };
+  const flush = () => { flushReq = 0;
+    Object.values(queued).forEach(list => {
+      list.sort((a, b) => a.i - b.i);
+      gsap.to(list.map(it => it.el), Object.assign({}, END, list[0].to, { stagger: (list[0].to.stagger || END.stagger) * Math.min(1, 8 / list.length) }));
+    });
+    queued = {};
   };
-  let g = 0;
+  const show = it => { if (it.done) return; it.done = true; io.unobserve(it.el); (queued[it.g] = queued[it.g] || []).push(it); if (!flushReq) flushReq = requestAnimationFrame(flush); };
+  const io = new IntersectionObserver(entries => {
+    let maxI = -1;
+    entries.forEach(en => { const it = en.target._rv; if (!it) return;
+      if (en.isIntersecting || en.boundingClientRect.top < 0) { show(it); if (it.i > maxI) maxI = it.i; } });
+    // wszystko, co w kodzie strony stoi wcześniej (czyli wyżej), też się pokazuje – np. po skoku linkiem z menu
+    if (maxI >= 0) pending.forEach(it => { if (it.i < maxI) show(it); });
+  }, { rootMargin: '0px 0px -8% 0px' });
   const batch = (els, from, to = {}) => {
     if (!els.length) return; g++;
-    gsap.set(els, from);
-    els.forEach(el => pending.push({ el, g, to }));
+    gsap.set(els, Object.assign({ force3D: true }, from));
+    els.forEach(el => { const it = { el, g, to }; el._rv = it; pending.push(it); });
   };
-  let ticking = false;
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; reveal(); }); } }, { passive: true });
-  addEventListener('resize', reveal);
-  setTimeout(reveal, 50);
-  setTimeout(() => { if (pending.length && document.documentElement.scrollHeight <= innerHeight + 5) reveal(); }, 3000);
 
   // 3. Tytuły sekcji: wysuwają się spod linii z lekkim obrotem (scramble działa równolegle)
   batch(take('.sec-title'), { y: 70, rotate: 2, opacity: 0 }, { duration: 1.1, ease: 'expo.out' });
   // 4. Ceny: wyskakują z lekkim przeskalowaniem
   batch(take('.price'), { scale: 0.7, opacity: 0, y: 20 }, { duration: 0.9, ease: 'back.out(1.7)' });
   // 5. Zdjęcia i zrzuty: odsłanianie od dołu „kurtyną”
-  batch(take('.work img, .shots img, .pres-ba figure, .ba, img.photo, .ba-tel > div'), { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.04 }, { duration: 1.2, ease: 'expo.out', stagger: 0.12 });
+  batch(take('.work img, .shots img, .pres-ba figure, .ba, img.photo, .ba-tel > div'), { y: 60, scale: 0.94, opacity: 0 }, { duration: 1.1, ease: 'expo.out', stagger: 0.12 });
   // 6. Listy (oferta, umiejętności, kroki, FAQ, wiersze tabel): wjazd z lewej, jeden po drugim
   batch(take('.plan li, .pres li, .skills > li, .steps > li, .faq details, .insights tr, .decisions li, .tier, .pres-row'), { x: -40, opacity: 0 }, { duration: 0.7, stagger: 0.07 });
   // 7. Karty i bloki: lekkie uniesienie
@@ -191,5 +203,8 @@
   // 8. Cała reszta tekstu: akapity, nagłówki i etykiety – delikatne pojawienie się od dołu
   batch(take('main p, main h3, main h4, main dl > div, main .btn, section p, section h3, section h4, section dl > div, section .btn, .mono'), { y: 22, opacity: 0 }, { duration: 0.8, stagger: 0.05 });
 
-  addEventListener('load', () => { ScrollTrigger.refresh(); reveal(); });
+  // kolejność elementów w dokumencie, potem obserwacja
+  const all = [...document.querySelectorAll('*')]; const order = new Map(all.map((e, n) => [e, n]));
+  pending.forEach(it => { it.i = order.get(it.el); io.observe(it.el); });
+  addEventListener('load', () => ScrollTrigger.refresh());
 })();
