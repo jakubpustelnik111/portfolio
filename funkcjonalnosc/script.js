@@ -1,4 +1,4 @@
-{
+if (document.getElementById('dlg')) {
   const P = [
     {
       title: 'Przystanek Duży Pokój',
